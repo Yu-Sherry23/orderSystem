@@ -58,6 +58,9 @@
             btnBeefBurger = new Button();
             panelCart = new Panel();
             panel1 = new Panel();
+            lblTotal = new Label();
+            btnClear = new Button();
+            btnDelete = new Button();
             btnCheck = new Button();
             btnAdjust = new Button();
             dataGridView1 = new DataGridView();
@@ -375,6 +378,9 @@
             // 
             // panel1
             // 
+            panel1.Controls.Add(lblTotal);
+            panel1.Controls.Add(btnClear);
+            panel1.Controls.Add(btnDelete);
             panel1.Controls.Add(btnCheck);
             panel1.Controls.Add(btnAdjust);
             panel1.Dock = DockStyle.Bottom;
@@ -384,9 +390,40 @@
             panel1.Size = new Size(518, 75);
             panel1.TabIndex = 1;
             // 
+            // lblTotal
+            // 
+            lblTotal.AutoSize = true;
+            lblTotal.BackColor = Color.FromArgb(255, 192, 192);
+            lblTotal.Font = new Font("微軟正黑體", 12F, FontStyle.Bold, GraphicsUnit.Point, 136);
+            lblTotal.Location = new Point(247, 32);
+            lblTotal.Name = "lblTotal";
+            lblTotal.Size = new Size(99, 25);
+            lblTotal.TabIndex = 4;
+            lblTotal.Text = "總金額 : 0";
+            // 
+            // btnClear
+            // 
+            btnClear.Location = new Point(172, 29);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(65, 33);
+            btnClear.TabIndex = 3;
+            btnClear.Text = "清空";
+            btnClear.UseVisualStyleBackColor = true;
+            btnClear.Click += btnClear_Click;
+            // 
+            // btnDelete
+            // 
+            btnDelete.Location = new Point(101, 28);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(65, 33);
+            btnDelete.TabIndex = 2;
+            btnDelete.Text = "刪除";
+            btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.Click += btnDelete_Click;
+            // 
             // btnCheck
             // 
-            btnCheck.Location = new Point(145, 25);
+            btnCheck.Location = new Point(427, 25);
             btnCheck.Margin = new Padding(4);
             btnCheck.Name = "btnCheck";
             btnCheck.Size = new Size(73, 37);
@@ -403,9 +440,12 @@
             btnAdjust.TabIndex = 0;
             btnAdjust.Text = "修改";
             btnAdjust.UseVisualStyleBackColor = true;
+            btnAdjust.Click += btnAdjust_Click;
             // 
             // dataGridView1
             // 
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.AllowUserToDeleteRows = false;
             dataGridView1.AutoGenerateColumns = false;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { nameDataGridViewTextBoxColumn, priceDataGridViewTextBoxColumn, qtyDataGridViewTextBoxColumn, totalDataGridViewTextBoxColumn });
@@ -414,9 +454,11 @@
             dataGridView1.Location = new Point(0, 0);
             dataGridView1.Margin = new Padding(4);
             dataGridView1.Name = "dataGridView1";
+            dataGridView1.ReadOnly = true;
             dataGridView1.RowHeadersWidth = 51;
             dataGridView1.Size = new Size(518, 434);
             dataGridView1.TabIndex = 0;
+            dataGridView1.CellDoubleClick += dataGridView1_CellDoubleClick_1;
             // 
             // nameDataGridViewTextBoxColumn
             // 
@@ -424,6 +466,7 @@
             nameDataGridViewTextBoxColumn.HeaderText = "Name";
             nameDataGridViewTextBoxColumn.MinimumWidth = 6;
             nameDataGridViewTextBoxColumn.Name = "nameDataGridViewTextBoxColumn";
+            nameDataGridViewTextBoxColumn.ReadOnly = true;
             nameDataGridViewTextBoxColumn.Width = 125;
             // 
             // priceDataGridViewTextBoxColumn
@@ -432,6 +475,7 @@
             priceDataGridViewTextBoxColumn.HeaderText = "Price";
             priceDataGridViewTextBoxColumn.MinimumWidth = 6;
             priceDataGridViewTextBoxColumn.Name = "priceDataGridViewTextBoxColumn";
+            priceDataGridViewTextBoxColumn.ReadOnly = true;
             priceDataGridViewTextBoxColumn.Width = 125;
             // 
             // qtyDataGridViewTextBoxColumn
@@ -440,6 +484,7 @@
             qtyDataGridViewTextBoxColumn.HeaderText = "Qty";
             qtyDataGridViewTextBoxColumn.MinimumWidth = 6;
             qtyDataGridViewTextBoxColumn.Name = "qtyDataGridViewTextBoxColumn";
+            qtyDataGridViewTextBoxColumn.ReadOnly = true;
             qtyDataGridViewTextBoxColumn.Width = 125;
             // 
             // totalDataGridViewTextBoxColumn
@@ -481,6 +526,7 @@
             ((System.ComponentModel.ISupportInitialize)numBeefQty).EndInit();
             panelCart.ResumeLayout(false);
             panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ((System.ComponentModel.ISupportInitialize)cartItemBindingSource).EndInit();
             ResumeLayout(false);
@@ -525,5 +571,8 @@
         private NumericUpDown numJuiceQty;
         private NumericUpDown numChickenQty;
         private NumericUpDown numPorkQty;
+        private Button btnClear;
+        private Button btnDelete;
+        private Label lblTotal;
     }
 }

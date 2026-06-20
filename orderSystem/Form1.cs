@@ -104,8 +104,25 @@ namespace orderSystem
             }
 
             MessageBox.Show("添加成功!", "提示");
+            UpdateTotal();
             dataGridView1.Refresh();  //新增或刪除BingingList會自動更新，但內容改變exist.Qty += qty; BindingList不管
         }
+
+
+        private void UpdateTotal()
+        {
+            int total = 0;
+
+            foreach (var item in cart)
+            {
+                total += item.Price * item.Qty;
+            }
+
+            lblTotal.Text = $"總金額：{total} 元";
+        }
+
+
+
 
 
         private void btnBeefBurger_Click(object sender, EventArgs e)
@@ -144,12 +161,111 @@ namespace orderSystem
         {
             AddToCart("甜甜圈", 70, (int)numDonutQty.Value);
         }
+
+
+
+
+
+
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.CurrentRow == null) return;
+
+            int index = dataGridView1.CurrentRow.Index;
+
+            if (MessageBox.Show("確定刪除?", "警告",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                cart.RemoveAt(index);
+                UpdateTotal();
+            }
+        }
+
+        /*推薦寫法(現在寫法:排序/篩選/欄位重排 index 會不準)
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.CurrentRow == null) return;
+
+            var item = (CartItem)dataGridView1.CurrentRow.DataBoundItem;
+
+            if (MessageBox.Show("確定刪除?", "警告",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                cart.Remove(item);
+                UpdateTotal();
+            }
+        }
+        */
+
+
+        private void dataGridView1_CellDoubleClick_1(object sender, DataGridViewCellEventArgs e)
+        {
+            int index = e.RowIndex;
+            if (e.RowIndex < 0) return;
+
+
+            CartItem item = cart[index];
+            string input = Microsoft.VisualBasic.Interaction.InputBox(
+                $"請輸入 {item.Name} 新數量",
+                "修改數量",
+                item.Qty.ToString()
+            );
+
+            if (int.TryParse(input, out int newQty))
+            {
+                if (newQty <= 0)
+                {
+                    MessageBox.Show("數量必須大於0");
+                    return;
+                }
+
+                item.Qty = newQty;
+                dataGridView1.Refresh();
+                UpdateTotal();
+            }
+        }
+
+        private void btnAdjust_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.CurrentRow == null)
+                return;
+
+            int index = dataGridView1.CurrentRow.Index;
+            CartItem item = cart[index];
+
+            string input = Microsoft.VisualBasic.Interaction.InputBox(
+                $"請輸入 {item.Name} 新數量",
+                "修改數量",
+                item.Qty.ToString()
+            );
+
+            if (int.TryParse(input, out int newQty))
+            {
+                if (newQty <= 0)
+                {
+                    MessageBox.Show("數量必須大於0");
+                    return;
+                }
+
+                item.Qty = newQty;
+                dataGridView1.Refresh();
+                UpdateTotal();
+            }
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            cart.Clear();
+            UpdateTotal();
+        }
     }
 }
 
 
 
 
-    
+
 
 
