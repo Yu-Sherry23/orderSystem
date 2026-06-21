@@ -40,16 +40,23 @@
             lblTableTitle = new Label();
             panelRight = new Panel();
             panelDessert = new Panel();
+            pictureBox7 = new PictureBox();
+            pictureBox6 = new PictureBox();
             numDonutQty = new NumericUpDown();
             numIceCreamQty = new NumericUpDown();
             btnDonut = new Button();
             btnIceCream = new Button();
             panelDrink = new Panel();
+            pictureBox5 = new PictureBox();
+            pictureBox4 = new PictureBox();
             numSodaQty = new NumericUpDown();
             numJuiceQty = new NumericUpDown();
             btnSoda = new Button();
             btnJuice = new Button();
             panelMain = new Panel();
+            pictureBox3 = new PictureBox();
+            pictureBox2 = new PictureBox();
+            pictureBox1 = new PictureBox();
             numChickenQty = new NumericUpDown();
             numPorkQty = new NumericUpDown();
             numBeefQty = new NumericUpDown();
@@ -72,12 +79,19 @@
             panelLeft.SuspendLayout();
             panelRight.SuspendLayout();
             panelDessert.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numDonutQty).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numIceCreamQty).BeginInit();
             panelDrink.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox5).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numSodaQty).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numJuiceQty).BeginInit();
             panelMain.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numChickenQty).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numPorkQty).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numBeefQty).BeginInit();
@@ -117,7 +131,7 @@
             // 
             // btnDessert
             // 
-            btnDessert.Location = new Point(64, 452);
+            btnDessert.Location = new Point(64, 453);
             btnDessert.Margin = new Padding(4);
             btnDessert.Name = "btnDessert";
             btnDessert.Size = new Size(239, 82);
@@ -176,6 +190,7 @@
             cmbTable.Name = "cmbTable";
             cmbTable.Size = new Size(154, 27);
             cmbTable.TabIndex = 1;
+            cmbTable.SelectedIndexChanged += cmbTable_SelectedIndexChanged;
             // 
             // lblTableTitle
             // 
@@ -202,167 +217,240 @@
             // 
             // panelDessert
             // 
+            panelDessert.Controls.Add(pictureBox7);
+            panelDessert.Controls.Add(pictureBox6);
             panelDessert.Controls.Add(numDonutQty);
             panelDessert.Controls.Add(numIceCreamQty);
             panelDessert.Controls.Add(btnDonut);
             panelDessert.Controls.Add(btnIceCream);
-            panelDessert.Location = new Point(21, 429);
+            panelDessert.Dock = DockStyle.Fill;
+            panelDessert.Location = new Point(0, 0);
             panelDessert.Margin = new Padding(4);
             panelDessert.Name = "panelDessert";
-            panelDessert.Size = new Size(318, 299);
+            panelDessert.Size = new Size(879, 837);
             panelDessert.TabIndex = 2;
+            // 
+            // pictureBox7
+            // 
+            pictureBox7.Location = new Point(49, 201);
+            pictureBox7.Name = "pictureBox7";
+            pictureBox7.Size = new Size(173, 156);
+            pictureBox7.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox7.TabIndex = 11;
+            pictureBox7.TabStop = false;
+            // 
+            // pictureBox6
+            // 
+            pictureBox6.Location = new Point(49, 17);
+            pictureBox6.Name = "pictureBox6";
+            pictureBox6.Size = new Size(175, 157);
+            pictureBox6.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox6.TabIndex = 10;
+            pictureBox6.TabStop = false;
             // 
             // numDonutQty
             // 
-            numDonutQty.Location = new Point(183, 153);
+            numDonutQty.Location = new Point(231, 201);
             numDonutQty.Name = "numDonutQty";
-            numDonutQty.Size = new Size(102, 27);
+            numDonutQty.Size = new Size(126, 27);
             numDonutQty.TabIndex = 10;
             // 
             // numIceCreamQty
             // 
-            numIceCreamQty.Location = new Point(183, 53);
+            numIceCreamQty.Location = new Point(234, 17);
             numIceCreamQty.Name = "numIceCreamQty";
-            numIceCreamQty.Size = new Size(102, 27);
+            numIceCreamQty.Size = new Size(123, 27);
             numIceCreamQty.TabIndex = 9;
             // 
             // btnDonut
             // 
-            btnDonut.Location = new Point(183, 187);
+            btnDonut.Location = new Point(231, 235);
             btnDonut.Margin = new Padding(4);
             btnDonut.Name = "btnDonut";
-            btnDonut.Size = new Size(105, 41);
+            btnDonut.Size = new Size(126, 41);
             btnDonut.TabIndex = 4;
-            btnDonut.Text = "加入甜甜圈";
+            btnDonut.Text = "加入甜甜圈$70";
             btnDonut.UseVisualStyleBackColor = true;
             btnDonut.Click += btnDonut_Click;
             // 
             // btnIceCream
             // 
-            btnIceCream.Location = new Point(183, 87);
+            btnIceCream.Location = new Point(231, 51);
             btnIceCream.Margin = new Padding(4);
             btnIceCream.Name = "btnIceCream";
-            btnIceCream.Size = new Size(105, 41);
+            btnIceCream.Size = new Size(126, 41);
             btnIceCream.TabIndex = 3;
-            btnIceCream.Text = "加入冰淇淋";
+            btnIceCream.Text = "加入冰淇淋 $50";
             btnIceCream.UseVisualStyleBackColor = true;
             btnIceCream.Click += btnIceCream_Click;
             // 
             // panelDrink
             // 
+            panelDrink.Controls.Add(pictureBox5);
+            panelDrink.Controls.Add(pictureBox4);
             panelDrink.Controls.Add(numSodaQty);
             panelDrink.Controls.Add(numJuiceQty);
             panelDrink.Controls.Add(btnSoda);
             panelDrink.Controls.Add(btnJuice);
-            panelDrink.Location = new Point(408, 66);
+            panelDrink.Dock = DockStyle.Fill;
+            panelDrink.Location = new Point(0, 0);
             panelDrink.Margin = new Padding(4);
             panelDrink.Name = "panelDrink";
-            panelDrink.Size = new Size(384, 210);
+            panelDrink.Size = new Size(879, 837);
             panelDrink.TabIndex = 1;
+            // 
+            // pictureBox5
+            // 
+            pictureBox5.Location = new Point(65, 216);
+            pictureBox5.Name = "pictureBox5";
+            pictureBox5.Size = new Size(159, 158);
+            pictureBox5.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox5.TabIndex = 10;
+            pictureBox5.TabStop = false;
+            // 
+            // pictureBox4
+            // 
+            pictureBox4.Location = new Point(65, 27);
+            pictureBox4.Name = "pictureBox4";
+            pictureBox4.Size = new Size(159, 156);
+            pictureBox4.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox4.TabIndex = 9;
+            pictureBox4.TabStop = false;
             // 
             // numSodaQty
             // 
-            numSodaQty.Location = new Point(247, 110);
+            numSodaQty.Location = new Point(234, 217);
             numSodaQty.Name = "numSodaQty";
             numSodaQty.Size = new Size(102, 27);
             numSodaQty.TabIndex = 8;
             // 
             // numJuiceQty
             // 
-            numJuiceQty.Location = new Point(247, 19);
+            numJuiceQty.Location = new Point(247, 25);
             numJuiceQty.Name = "numJuiceQty";
             numJuiceQty.Size = new Size(102, 27);
             numJuiceQty.TabIndex = 7;
             // 
             // btnSoda
             // 
-            btnSoda.Location = new Point(247, 144);
+            btnSoda.Location = new Point(231, 251);
             btnSoda.Margin = new Padding(4);
             btnSoda.Name = "btnSoda";
             btnSoda.Size = new Size(105, 41);
             btnSoda.TabIndex = 2;
-            btnSoda.Text = "加入汽水";
+            btnSoda.Text = "加入汽水$30";
             btnSoda.UseVisualStyleBackColor = true;
             btnSoda.Click += btnSoda_Click;
             // 
             // btnJuice
             // 
-            btnJuice.Location = new Point(247, 53);
+            btnJuice.Location = new Point(244, 64);
             btnJuice.Margin = new Padding(4);
             btnJuice.Name = "btnJuice";
             btnJuice.Size = new Size(105, 41);
             btnJuice.TabIndex = 1;
-            btnJuice.Text = "加入果汁";
+            btnJuice.Text = "加入果汁$40";
             btnJuice.UseVisualStyleBackColor = true;
             btnJuice.Click += btnJuice_Click;
             // 
             // panelMain
             // 
+            panelMain.Controls.Add(pictureBox3);
+            panelMain.Controls.Add(pictureBox2);
+            panelMain.Controls.Add(pictureBox1);
             panelMain.Controls.Add(numChickenQty);
             panelMain.Controls.Add(numPorkQty);
             panelMain.Controls.Add(numBeefQty);
             panelMain.Controls.Add(btnChickenBurger);
             panelMain.Controls.Add(btnPorkBurger);
             panelMain.Controls.Add(btnBeefBurger);
-            panelMain.Location = new Point(51, 49);
+            panelMain.Dock = DockStyle.Fill;
+            panelMain.Location = new Point(0, 0);
             panelMain.Margin = new Padding(4);
             panelMain.Name = "panelMain";
-            panelMain.Size = new Size(323, 309);
+            panelMain.Size = new Size(879, 837);
             panelMain.TabIndex = 0;
+            // 
+            // pictureBox3
+            // 
+            pictureBox3.Location = new Point(35, 216);
+            pictureBox3.Name = "pictureBox3";
+            pictureBox3.Size = new Size(126, 98);
+            pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox3.TabIndex = 9;
+            pictureBox3.TabStop = false;
+            // 
+            // pictureBox2
+            // 
+            pictureBox2.Location = new Point(26, 112);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(135, 98);
+            pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox2.TabIndex = 8;
+            pictureBox2.TabStop = false;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Location = new Point(26, 8);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(135, 98);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 7;
+            pictureBox1.TabStop = false;
             // 
             // numChickenQty
             // 
-            numChickenQty.Location = new Point(191, 191);
+            numChickenQty.Location = new Point(190, 217);
             numChickenQty.Name = "numChickenQty";
-            numChickenQty.Size = new Size(102, 27);
+            numChickenQty.Size = new Size(140, 27);
             numChickenQty.TabIndex = 6;
             // 
             // numPorkQty
             // 
-            numPorkQty.Location = new Point(191, 104);
+            numPorkQty.Location = new Point(190, 112);
             numPorkQty.Name = "numPorkQty";
-            numPorkQty.Size = new Size(102, 27);
+            numPorkQty.Size = new Size(121, 27);
             numPorkQty.TabIndex = 5;
             // 
             // numBeefQty
             // 
-            numBeefQty.Location = new Point(188, 16);
+            numBeefQty.Location = new Point(190, 8);
             numBeefQty.Margin = new Padding(4);
             numBeefQty.Name = "numBeefQty";
-            numBeefQty.Size = new Size(103, 27);
+            numBeefQty.Size = new Size(121, 27);
             numBeefQty.TabIndex = 4;
             numBeefQty.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // btnChickenBurger
             // 
-            btnChickenBurger.Location = new Point(188, 222);
+            btnChickenBurger.Location = new Point(190, 250);
             btnChickenBurger.Margin = new Padding(4);
             btnChickenBurger.Name = "btnChickenBurger";
-            btnChickenBurger.Size = new Size(121, 41);
+            btnChickenBurger.Size = new Size(141, 41);
             btnChickenBurger.TabIndex = 3;
-            btnChickenBurger.Text = "加入卡啦雞堡";
+            btnChickenBurger.Text = "加入卡啦雞堡$90";
             btnChickenBurger.UseVisualStyleBackColor = true;
             btnChickenBurger.Click += btnChickenBurger_Click;
             // 
             // btnPorkBurger
             // 
-            btnPorkBurger.Location = new Point(188, 137);
+            btnPorkBurger.Location = new Point(191, 146);
             btnPorkBurger.Margin = new Padding(4);
             btnPorkBurger.Name = "btnPorkBurger";
-            btnPorkBurger.Size = new Size(105, 41);
+            btnPorkBurger.Size = new Size(120, 41);
             btnPorkBurger.TabIndex = 2;
-            btnPorkBurger.Text = "加入豬肉堡";
+            btnPorkBurger.Text = "加入豬肉堡$60";
             btnPorkBurger.UseVisualStyleBackColor = true;
             btnPorkBurger.Click += btnPorkBurger_Click;
             // 
             // btnBeefBurger
             // 
-            btnBeefBurger.Location = new Point(188, 48);
+            btnBeefBurger.Location = new Point(190, 43);
             btnBeefBurger.Margin = new Padding(4);
             btnBeefBurger.Name = "btnBeefBurger";
-            btnBeefBurger.Size = new Size(105, 41);
+            btnBeefBurger.Size = new Size(121, 41);
             btnBeefBurger.TabIndex = 0;
-            btnBeefBurger.Text = "加入牛肉堡";
+            btnBeefBurger.Text = "加入牛肉堡$89";
             btnBeefBurger.UseVisualStyleBackColor = true;
             btnBeefBurger.Click += btnBeefBurger_Click;
             // 
@@ -370,7 +458,7 @@
             // 
             panelCart.Controls.Add(panel1);
             panelCart.Controls.Add(dataGridView1);
-            panelCart.Location = new Point(346, 399);
+            panelCart.Location = new Point(8, 13);
             panelCart.Margin = new Padding(4);
             panelCart.Name = "panelCart";
             panelCart.Size = new Size(518, 434);
@@ -430,6 +518,7 @@
             btnCheck.TabIndex = 1;
             btnCheck.Text = "結帳";
             btnCheck.UseVisualStyleBackColor = true;
+            btnCheck.Click += btnCheck_Click;
             // 
             // btnAdjust
             // 
@@ -515,12 +604,19 @@
             panelLeft.PerformLayout();
             panelRight.ResumeLayout(false);
             panelDessert.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox7).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
             ((System.ComponentModel.ISupportInitialize)numDonutQty).EndInit();
             ((System.ComponentModel.ISupportInitialize)numIceCreamQty).EndInit();
             panelDrink.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox5).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
             ((System.ComponentModel.ISupportInitialize)numSodaQty).EndInit();
             ((System.ComponentModel.ISupportInitialize)numJuiceQty).EndInit();
             panelMain.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)numChickenQty).EndInit();
             ((System.ComponentModel.ISupportInitialize)numPorkQty).EndInit();
             ((System.ComponentModel.ISupportInitialize)numBeefQty).EndInit();
@@ -574,5 +670,12 @@
         private Button btnClear;
         private Button btnDelete;
         private Label lblTotal;
+        private PictureBox pictureBox1;
+        private PictureBox pictureBox5;
+        private PictureBox pictureBox4;
+        private PictureBox pictureBox3;
+        private PictureBox pictureBox2;
+        private PictureBox pictureBox7;
+        private PictureBox pictureBox6;
     }
 }

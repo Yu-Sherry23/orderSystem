@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
-using System.Linq;
+using System.Linq;//加入
+using System.Text;
 using System.Windows.Forms;
+using static orderSystem.CartItem;
 
 
 namespace orderSystem
@@ -11,14 +13,15 @@ namespace orderSystem
     public partial class Form1 : Form
     {
 
-        List<MenuItem> menu = new List<MenuItem>();
+        //List<MenuItem> menu = new List<MenuItem>();
         BindingList<CartItem> cart = new BindingList<CartItem>();
 
         public Form1()
         {
             InitializeComponent();
             dataGridView1.DataSource = cart;
-
+            cmbTable.DataSource = Enum.GetValues(typeof(TableType));
+            this.Load += Form1_Load;
         }
 
         private void btnMain_Click(object sender, EventArgs e)
@@ -45,9 +48,20 @@ namespace orderSystem
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            
             dataGridView1.DataSource = cart;
             ShowPage("Main");
+            pictureBox1.Image = Properties.Resources.牛肉堡;
+            pictureBox2.Image = Properties.Resources.豬肉堡;
+            pictureBox3.Image = Properties.Resources.卡啦雞;
+            pictureBox4.Image = Properties.Resources.果汁;
+            pictureBox5.Image = Properties.Resources.汽水;
+            pictureBox6.Image = Properties.Resources.冰淇淋;
+            pictureBox7.Image = Properties.Resources.甜甜圈;
+
         }
+
+
 
 
 
@@ -77,6 +91,8 @@ namespace orderSystem
                     break;
             }
         }
+
+
 
 
         private void AddToCart(string name, int price, int qty)
@@ -259,6 +275,67 @@ namespace orderSystem
         {
             cart.Clear();
             UpdateTotal();
+        }
+
+
+        
+        private void btnCheck_Click(object sender, EventArgs e)
+        {
+            string table = cmbTable.SelectedItem.ToString();
+
+            if (cart.Count == 0)
+            {
+                MessageBox.Show("購物車是空的");
+                return;
+            }
+
+            int total = cart.Sum(x => x.Price * x.Qty);
+
+            DialogResult result = MessageBox.Show(
+                $"總金額：{total}\n是否結帳？",
+                $"{table}",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (result != DialogResult.Yes) return;
+
+            SaveFileDialog dialog = new SaveFileDialog();
+            dialog.Filter = "CSV檔案|*.csv";
+            dialog.FileName = "receipt.csv";
+
+            if (dialog.ShowDialog() != DialogResult.OK) return;
+
+            using (StreamWriter sw = new StreamWriter(dialog.FileName, false, Encoding.Unicode))
+            {
+                // 標題
+                sw.WriteLine("品名,單價,數量,小計");
+
+                foreach (var item in cart)
+                {
+                    string line = string.Format(
+                        "{0},{1},{2},{3}",
+                        item.Name,
+                        item.Price,
+                        item.Qty,
+                        item.Price * item.Qty
+                    );
+
+                    sw.WriteLine(line);
+                }
+
+                sw.WriteLine($",,,總金額,{total}");
+            }
+
+            MessageBox.Show("結帳完成，已存檔");
+
+            cart.Clear();
+            UpdateTotal();
+        }
+
+        private void cmbTable_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            lblTable.Text = cmbTable.SelectedItem.ToString();
         }
     }
 }
